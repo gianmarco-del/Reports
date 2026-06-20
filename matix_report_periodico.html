@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATIX · Report Periodico Tooling Supervisor</title>
+<style>
+/* ============================================================
+   MATIX REPORT — palette da Brandbook
+   Primario:  #007577 (PANTONE 3155 C)
+   Secondario:#058b8c (PANTONE 3145 C)
+   Accenti secondari: #18d8ba, #fabb6b, #fe718e, #5fd0ff, #cdf6f0
+   Font: Montserrat (titoli) / Arial (testo)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --teal:#007577;
+  --teal-2:#058b8c;
+  --mint:#18d8ba;
+  --mint-soft:#cdf6f0;
+  --amber:#fabb6b;
+  --rose:#fe718e;
+  --sky:#5fd0ff;
+  --ink:#0f2b2c;
+  --muted:#5a7374;
+  --line:#e2ebeb;
+  --bg:#f4f7f7;
+  --card:#ffffff;
+  --good:#1f9d6b;
+  --warn:#e08b2a;
+  --bad:#d5455f;
+  --good-bg:#e6f6ef;
+  --warn-bg:#fdf1e0;
+  --bad-bg:#fbe5e9;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.mono-h{font-family:'Montserrat',Arial,sans-serif}
+
+/* ---------- HEADER ---------- */
+.topbar{
+  background:linear-gradient(135deg,var(--teal) 0%, var(--teal-2) 100%);
+  color:#fff;
+  padding:28px 32px 24px;
+}
+.topbar-inner{max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:14px}
+.logo-mark{display:flex;flex-direction:column;gap:5px}
+.logo-mark span{width:14px;height:14px;border-radius:50%;background:#fff;display:block}
+.logo-mark span.hollow{background:transparent;border:3px solid #fff}
+.logo-word{font-family:'Montserrat';font-weight:800;font-size:30px;letter-spacing:2px}
+.tagline{margin-top:14px;font-size:13px;opacity:.85;letter-spacing:.5px;text-transform:uppercase}
+.report-title{font-size:26px;font-weight:700;margin-top:6px}
+.report-sub{font-size:14px;opacity:.9;margin-top:4px;max-width:760px}
+
+/* ---------- CONTROLS BAR ---------- */
+.controls{
+  background:var(--ink);
+  color:#fff;
+  position:sticky;top:0;z-index:50;
+  padding:12px 32px;
+  box-shadow:0 2px 14px rgba(0,0,0,.18);
+}
+.controls-inner{
+  max-width:1180px;margin:0 auto;
+  display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;
+}
+.ctrl-group{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctrl-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;opacity:.6;margin-right:4px}
+.seg{display:inline-flex;background:rgba(255,255,255,.08);border-radius:8px;padding:3px}
+.seg button{
+  border:0;background:transparent;color:#cfe3e3;
+  font-family:'Montserrat';font-weight:600;font-size:13px;
+  padding:7px 16px;border-radius:6px;cursor:pointer;transition:.15s;
+}
+.seg button.active{background:var(--mint);color:var(--ink)}
+.seg button:hover:not(.active){color:#fff}
+.window-note{font-size:12px;opacity:.65}
+
+/* ---------- LAYOUT ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:28px 32px 80px}
+
+.intro{
+  background:var(--card);border-radius:14px;padding:22px 24px;
+  border-left:5px solid var(--teal);margin-bottom:26px;
+  box-shadow:0 1px 3px rgba(0,40,40,.05);
+}
+.intro h3{font-size:15px;color:var(--teal);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.intro p{font-size:14px;color:var(--muted)}
+.intro .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink)}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+
+/* ---------- SUPERVISOR / SUPPLIER ---------- */
+.supervisor{margin-bottom:34px}
+.sup-head{
+  display:flex;align-items:center;gap:14px;margin-bottom:6px;
+}
+.sup-eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--teal-2);font-weight:700;font-family:'Montserrat'}
+.sup-name{font-size:22px;font-weight:700}
+.sup-meta{font-size:13px;color:var(--muted);margin-bottom:16px}
+
+.supplier{
+  background:var(--card);border-radius:14px;overflow:hidden;
+  box-shadow:0 1px 4px rgba(0,40,40,.07);margin-bottom:18px;
+  border:1px solid var(--line);
+}
+.supplier-bar{
+  background:linear-gradient(90deg,#f0f6f6,#fff);
+  padding:14px 20px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);cursor:pointer;
+}
+.supplier-bar h4{font-size:16px;display:flex;align-items:center;gap:10px}
+.supplier-bar .flag{font-size:13px}
+.supplier-kpis{display:flex;gap:14px;flex-wrap:wrap}
+.kpi-pill{
+  font-size:12px;background:#fff;border:1px solid var(--line);
+  border-radius:20px;padding:4px 12px;display:flex;gap:6px;align-items:center;
+}
+.kpi-pill b{font-family:'Montserrat';font-weight:700}
+.chev{transition:.2s;color:var(--muted);font-size:13px}
+.supplier.collapsed .chev{transform:rotate(-90deg)}
+.supplier.collapsed .supplier-body{display:none}
+
+.supplier-body{padding:6px 0 4px}
+
+/* ---------- TABLE ---------- */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead th{
+  background:#fafcfc;text-align:left;font-family:'Montserrat';font-weight:600;
+  font-size:11.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);
+  padding:11px 16px;border-bottom:2px solid var(--line);white-space:nowrap;
+}
+thead th.num{text-align:right}
+tbody td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody td.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f7fbfb}
+.mold-id{font-weight:700;font-family:'Montserrat'}
+.mold-code{font-size:11.5px;color:var(--muted);display:block;font-weight:400;font-family:Arial}
+
+/* status chips */
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:'Montserrat';font-weight:600;font-size:11.5px;
+  padding:3px 10px;border-radius:6px;white-space:nowrap;
+}
+.chip.good{background:var(--good-bg);color:var(--good)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.neutral{background:#eef3f3;color:var(--muted)}
+
+.idx{font-family:'Montserrat';font-weight:700}
+.idx.good{color:var(--good)}
+.idx.warn{color:var(--warn)}
+.idx.bad{color:var(--bad)}
+
+/* action cell */
+.action{font-size:12.5px;color:var(--ink);max-width:260px}
+.action .act-tag{
+  display:inline-block;font-size:10px;font-weight:700;font-family:'Montserrat';
+  letter-spacing:.5px;text-transform:uppercase;padding:2px 7px;border-radius:4px;
+  margin-bottom:3px;
+}
+.act-tag.push{background:var(--bad-bg);color:var(--bad)}
+.act-tag.check{background:var(--warn-bg);color:var(--warn)}
+.act-tag.ok{background:var(--good-bg);color:var(--good)}
+
+.loc-flag{font-size:12.5px}
+.loc-flag.off{color:var(--bad);font-weight:700}
+.loc-flag.on{color:var(--good)}
+
+/* empty / hidden by window filter */
+.no-rows{padding:22px 16px;color:var(--muted);font-size:13px;font-style:italic}
+
+/* ---------- TEAM SECTION TITLES ---------- */
+.team-section{margin-bottom:46px}
+.team-banner{
+  display:flex;align-items:center;gap:16px;margin:8px 0 22px;
+  padding-bottom:14px;border-bottom:3px solid var(--teal);
+}
+.team-badge{
+  font-family:'Montserrat';font-weight:800;font-size:13px;letter-spacing:1px;
+  color:#fff;padding:8px 16px;border-radius:8px;
+}
+.team-badge.usa{background:var(--teal)}
+.team-badge.eu{background:var(--teal-2)}
+.team-banner h2{font-size:20px;font-weight:700;flex:1}
+.team-banner p{font-size:13px;color:var(--muted)}
+.team-q{font-style:italic;color:var(--teal);font-size:13.5px}
+
+/* ---------- FOOTER ---------- */
+.footer{
+  max-width:1180px;margin:0 auto;padding:30px 32px;
+  border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;
+}
+.footer b{color:var(--ink)}
+.print-btn{
+  background:var(--teal);color:#fff;border:0;border-radius:8px;
+  font-family:'Montserrat';font-weight:600;font-size:13px;padding:9px 18px;
+  cursor:pointer;float:right;
+}
+.print-btn:hover{background:var(--teal-2)}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:720px){
+  .topbar,.controls,.wrap,.footer{padding-left:18px;padding-right:18px}
+  .report-title{font-size:21px}
+  .controls-inner{justify-content:flex-start}
+  .supplier-kpis{display:none}
+}
+
+/* ---------- PRINT ---------- */
+@media print{
+  .controls{position:static;box-shadow:none}
+  .seg button:not(.active){display:none}
+  .print-btn{display:none}
+  .supplier.collapsed .supplier-body{display:block!important}
+  body{background:#fff}
+  .supplier,.intro{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="logo-mark">
+        <span></span><span class="hollow"></span><span></span>
+      </div>
+      <div class="logo-word">MATIX</div>
+    </div>
+    <div class="tagline">Report Periodico · Tooling Performance</div>
+    <div class="report-title" id="rep-title">Report Tooling Supervisor</div>
+    <div class="report-sub">Reportistica operativa per fornitore e per supervisore, costruita per
+      stimolare azioni concrete e rispondere alla domanda del management: <em>"cosa stiamo facendo con MATIX?"</em></div>
+  </div>
+</header>
+
+<!-- ============ CONTROLS ============ -->
+<div class="controls">
+  <div class="controls-inner">
+    <div class="ctrl-group">
+      <span class="ctrl-label">Team</span>
+      <div class="seg" id="team-seg">
+        <button class="active" data-team="all">Tutti</button>
+        <button data-team="usa">SE USA</button>
+        <button data-team="eu">SE Europe</button>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">Finestra</span>
+      <div class="seg" id="window-seg">
+        <button class="active" data-window="LW">Ultima settimana</button>
+        <button data-window="L2W">Ultime 2 settimane</button>
+      </div>
+      <span class="window-note" id="window-note"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BODY ============ -->
+<div class="wrap">
+
+  <div class="intro">
+    <h3>Come leggere questo report</h3>
+    <p>Ogni riga è uno <b>stampo che ha prodotto</b> nella finestra selezionata. Le colonne sono ordinate per
+      metterti davanti prima i problemi: dove vedi un chip rosso o arancione, c'è un'azione da fare con il fornitore.
+      La colonna <b>Azione suggerita</b> traduce il dato in una mossa concreta — è qui che MATIX smette di essere
+      un cruscotto e diventa uno strumento di lavoro.</p>
+    <div class="legend">
+      <div class="legend-item"><span class="dot" style="background:var(--good)"></span> In linea / nessuna azione</div>
+      <div class="legend-item"><span class="dot" style="background:var(--warn)"></span> Da verificare</div>
+      <div class="legend-item"><span class="dot" style="background:var(--bad)"></span> Azione richiesta</div>
+    </div>
+  </div>
+
+  <!-- ===================== SE USA ===================== -->
+  <section class="team-section" data-team-section="usa">
+    <div class="team-banner">
+      <span class="team-badge usa">SE USA</span>
+      <div>
+        <h2>Ottimizzazione produzione &amp; localizzazione</h2>
+        <p class="team-q">"Il fornitore sta ottimizzando la produzione per codice o fa molti cambi stampo inutili? E gli stampi sono dove devono essere?"</p>
+      </div>
+    </div>
+    <div id="usa-content"></div>
+  </section>
+
+  <!-- ===================== SE EUROPE ===================== -->
+  <section class="team-section" data-team-section="eu">
+    <div class="team-banner">
+      <span class="team-badge eu">SE Europe</span>
+      <div>
+        <h2>Affidabilità avviamento &amp; performance ciclo</h2>
+        <p class="team-q">"Lo stampo fa fatica a partire? Sta girando alla velocità target?"</p>
+      </div>
+    </div>
+    <div id="eu-content"></div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <button class="print-btn" onclick="window.print()">Stampa / Salva PDF</button>
+  <p><b>MATIX · AzzurroDigitale Machine Integration S.r.l.</b><br>
+  Report generato il <span id="gen-date"></span> · Dati di esempio — sostituire l'oggetto <code>DATA</code>
+  nel codice con l'export reale della piattaforma.<br>
+  Nota metodologica: per SE USA la performance ciclo è espressa come <b>Cycle Speed Index</b> (% vs ciclo medio,
+  coerente con la dashboard). Per SE Europe è espressa come <b>SPM Actual vs Target</b> in valore assoluto.
+  Sono la stessa grandezza letta in due modi: valutare se uniformare tra i team.</p>
+</footer>
+
+<script>
+/* ============================================================
+   STRUTTURA DATI — SOSTITUIRE CON EXPORT REALE
+   ------------------------------------------------------------
+   Ogni supervisor ha:
+     team:       'usa' | 'eu'
+     supervisor: nome del Tooling Supervisor
+     suppliers[]: { name, country, flag, molds[] }
+   Ogni mold (stampo):
+     id         : codice stampo
+     part       : codice/i articolo prodotto/i
+     window     : 'LW' | 'L2W'   (in quale finestra ha prodotto)
+     runs       : n. run produttivi distinti nella finestra
+     // --- campi SE USA ---
+     locationOk : true/false (è dove dovrebbe essere)
+     locationActual : stringa (dove si trova)
+     csi        : Cycle Speed Index % (100 = a ciclo medio; >100 più veloce)
+     // --- campi SE EUROPE ---
+     runtimeIdx : Runtime Index %  (flag se <60)
+     stopsPerRun: array di fermate per ciascun run  es. [4,0,1]
+     spmActual  : strokes/min reali
+     spmTarget  : strokes/min target
+   ============================================================ */
+
+const DATA = [
+  /* ---------------- SE USA ---------------- */
+  {
+    team:'usa', supervisor:'M. Reynolds',
+    suppliers:[
+      { name:'Apex Molding Inc.', country:'USA · OH', flag:'🇺🇸', molds:[
+        { id:'MLD-0142', part:'EK-FRAME-3G', window:'LW',  runs:6, locationOk:false, locationActual:'Press Bay 4 (atteso: Bay 2)', csi:94 },
+        { id:'MLD-0188', part:'PL-COVER-WH', window:'LW',  runs:2, locationOk:true,  locationActual:'Bay 1', csi:118 },
+        { id:'MLD-0205', part:'AR-SOCKET-2P',window:'L2W', runs:9, locationOk:true,  locationActual:'Bay 3', csi:87 },
+      ]},
+      { name:'Midwest Tool & Die', country:'USA · IL', flag:'🇺🇸', molds:[
+        { id:'MLD-0311', part:'LN-PLATE-BK', window:'LW',  runs:1, locationOk:true,  locationActual:'Line A', csi:106 },
+        { id:'MLD-0344', part:'ZK-BRACKET',  window:'LW',  runs:8, locationOk:true,  locationActual:'Line C', csi:72 },
+      ]},
+    ]
+  },
+  {
+    team:'usa', supervisor:'D. Castillo',
+    suppliers:[
+      { name:'Sunbelt Plastics LLC', country:'USA · TX', flag:'🇺🇸', molds:[
+        { id:'MLD-0501', part:'EK-KNOB-GR', window:'LW',  runs:3, locationOk:true,  locationActual:'Cell 7', csi:99 },
+        { id:'MLD-0533', part:'PL-RING-BL', window:'L2W', runs:5, locationOk:false, locationActual:'Warehouse (atteso: Cell 5)', csi:101 },
+      ]},
+    ]
+  },
+
+  /* ---------------- SE EUROPE ---------------- */
+  {
+    team:'eu', supervisor:'L. Marchetti',
+    suppliers:[
+      { name:'OSMA Plast Romania', country:'RO · Cluj', flag:'🇷🇴', molds:[
+        { id:'MLD-1042', part:'EK-FRAME-3G', window:'LW',  runs:2, runtimeIdx:54, stopsPerRun:[4,0], spmActual:11, spmTarget:18 },
+        { id:'MLD-1077', part:'AR-COVER-AN', window:'LW',  runs:1, runtimeIdx:88, stopsPerRun:[1],   spmActual:22, spmTarget:22 },
+        { id:'MLD-1090', part:'PL-CLIP-WH',  window:'L2W', runs:4, runtimeIdx:41, stopsPerRun:[3,5,2,6], spmActual:9, spmTarget:20 },
+      ]},
+      { name:'FLARO Ro S.R.L.', country:'RO · Timișoara', flag:'🇷🇴', molds:[
+        { id:'MLD-1201', part:'ZK-BRACKET', window:'LW', runs:1, runtimeIdx:96, stopsPerRun:[0], spmActual:15, spmTarget:16 },
+        { id:'MLD-1233', part:'LN-PLATE-BK',window:'LW', runs:3, runtimeIdx:58, stopsPerRun:[2,3,1], spmActual:13, spmTarget:19 },
+      ]},
+    ]
+  },
+  {
+    team:'eu', supervisor:'S. Bernardi',
+    suppliers:[
+      { name:'Interform SRL', country:'IT · Vicenza', flag:'🇮🇹', molds:[
+        { id:'MLD-1410', part:'EK-SOCKET-2P', window:'LW',  runs:5, runtimeIdx:97, stopsPerRun:[0,1,0,0,1], spmActual:24, spmTarget:24 },
+        { id:'MLD-1455', part:'PL-COVER-WH',  window:'L2W', runs:2, runtimeIdx:49, stopsPerRun:[5,4], spmActual:8, spmTarget:17 },
+      ]},
+      { name:'Serigrafia Pertoldi', country:'IT · Pordenone', flag:'🇮🇹', molds:[
+        { id:'MLD-1502', part:'AR-RING-BL', window:'LW', runs:1, runtimeIdx:63, stopsPerRun:[2], spmActual:14, spmTarget:15 },
+      ]},
+    ]
+  },
+];
+
+/* ---------------- STATE ---------------- */
+let state = { team:'all', window:'LW' };
+
+/* ---------------- HELPERS ---------------- */
+const esc = s => String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+function csiClass(v){ if(v>=95 && v<=115) return 'good'; if(v<85||v>130) return 'bad'; return 'warn'; }
+function runtimeClass(v){ if(v<60) return 'bad'; if(v<75) return 'warn'; return 'good'; }
+function totalStops(arr){ return arr.reduce((a,b)=>a+b,0); }
+
+/* run-count judgement for USA: many runs on same part-family suggests avoidable changeovers */
+function runsJudgement(runs){
+  if(runs>=7) return {cls:'bad',  tag:'push',  txt:'Troppi cambi stampo: verificare schedulazione e raggruppamento codici col fornitore.'};
+  if(runs>=4) return {cls:'warn', tag:'check', txt:'Run frammentati: chiedere se i lotti possono essere consolidati.'};
+  return {cls:'good', tag:'ok', txt:'Produzione consolidata, nessuna azione.'};
+}
+
+/* ---------------- RENDER: SE USA ---------------- */
+function renderUSA(){
+  const host = document.getElementById('usa-content');
+  host.innerHTML = '';
+  DATA.filter(s=>s.team==='usa').forEach(sup=>{
+    const block = document.createElement('div');
+    block.className='supervisor';
+    let suppliersHtml = '';
+    sup.suppliers.forEach((supplier,idx)=>{
+      const rows = supplier.molds.filter(m=>state.window==='L2W' ? true : m.window==='LW');
+      const offLoc = rows.filter(m=>!m.locationOk).length;
+      let body='';
+      if(rows.length===0){
+        body = `<div class="no-rows">Nessuno stampo ha prodotto in questa finestra.</div>`;
+      } else {
+        body = `<div class="tbl-wrap"><table>
+          <thead><tr>
+            <th>Stampo</th>
+            <th class="num">Run produttivi</th>
+            <th>Localizzazione</th>
+            <th class="num">Cycle Speed Index</th>
+            <th>Azione suggerita</th>
+          </tr></thead><tbody>`;
+        rows.forEach(m=>{
+          const rj = runsJudgement(m.runs);
+          const cc = csiClass(m.csi);
+          const csiTxt = m.csi>115 ? `+${m.csi-100}% sopra ciclo medio` : m.csi<100 ? `${m.csi-100}% sotto ciclo medio` : 'a ciclo medio';
+          let csiAct='';
+          if(cc==='bad' && m.csi<100) csiAct='Ciclo lento: indagare causa (materiale, manutenzione, settaggi).';
+          else if(cc==='bad' && m.csi>100) csiAct='Ciclo molto rapido: verificare qualità pezzo / usura stampo.';
+          body += `<tr>
+            <td><span class="mold-id">${esc(m.id)}</span><span class="mold-code">${esc(m.part)}</span></td>
+            <td class="num"><span class="idx ${rj.cls}">${m.runs}</span></td>
+            <td>${m.locationOk
+                ? `<span class="loc-flag on">✓ ${esc(m.locationActual)}</span>`
+                : `<span class="loc-flag off">⚠ ${esc(m.locationActual)}</span>`}</td>
+            <td class="num"><span class="idx ${cc}">${m.csi}%</span><br><span class="mold-code">${csiTxt}</span></td>
+            <td class="action">
+              <span class="act-tag ${rj.tag}">Run</span> ${rj.txt}
+              ${!m.locationOk?`<br><span class="act-tag push">Loc</span> Stampo fuori posizione: confermare col fornitore dov'è e perché.`:''}
+              ${csiAct?`<br><span class="act-tag check">Ciclo</span> ${csiAct}`:''}
+            </td>
+          </tr>`;
+        });
+        body += `</tbody></table></div>`;
+      }
+      suppliersHtml += `
+        <div class="supplier">
+          <div class="supplier-bar" onclick="this.parentNode.classList.toggle('collapsed')">
+            <h4>${esc(supplier.name)} <span class="flag">${supplier.flag} ${esc(supplier.country)}</span></h4>
+            <div class="supplier-kpis">
+              <span class="kpi-pill">Stampi attivi <b>${rows.length}</b></span>
+              <span class="kpi-pill">Fuori posizione <b style="color:${offLoc?'var(--bad)':'var(--good)'}">${offLoc}</b></span>
+              <span class="chev">▾</span>
+            </div>
+          </div>
+          <div class="supplier-body">${body}</div>
+        </div>`;
+    });
+    block.innerHTML = `
+      <div class="sup-head">
+        <span class="sup-eyebrow">Tooling Supervisor</span>
+        <span class="sup-name">${esc(sup.supervisor)}</span>
+      </div>
+      <div class="sup-meta">${sup.suppliers.length} fornitori monitorati</div>
+      ${suppliersHtml}`;
+    host.appendChild(block);
+  });
+}
+
+/* ---------------- RENDER: SE EUROPE ---------------- */
+function renderEU(){
+  const host = document.getElementById('eu-content');
+  host.innerHTML = '';
+  DATA.filter(s=>s.team==='eu').forEach(sup=>{
+    const block = document.createElement('div');
+    block.className='supervisor';
+    let suppliersHtml = '';
+    sup.suppliers.forEach(supplier=>{
+      const rows = supplier.molds.filter(m=>state.window==='L2W' ? true : m.window==='LW');
+      const lowRuntime = rows.filter(m=>m.runtimeIdx<60).length;
+      let body='';
+      if(rows.length===0){
+        body = `<div class="no-rows">Nessuno stampo ha prodotto in questa finestra.</div>`;
+      } else {
+        body = `<div class="tbl-wrap"><table>
+          <thead><tr>
+            <th>Stampo</th>
+            <th class="num">Runtime Index</th>
+            <th>Fermate per run</th>
+            <th class="num">SPM Actual / Target</th>
+            <th>Azione suggerita</th>
+          </tr></thead><tbody>`;
+        rows.forEach(m=>{
+          const rc = runtimeClass(m.runtimeIdx);
+          const stopsList = m.stopsPerRun.map((s,i)=>{
+            const cls = s>=4?'bad':s>=2?'warn':'good';
+            return `<span class="chip ${cls}" title="Run ${i+1}">R${i+1}: ${s}</span>`;
+          }).join(' ');
+          const tot = totalStops(m.stopsPerRun);
+          const hardStart = m.stopsPerRun.some(s=>s>=4);
+          const spmGap = m.spmTarget - m.spmActual;
+          const spmPct = Math.round(m.spmActual/m.spmTarget*100);
+          const spmCls = spmPct>=90?'good':spmPct>=75?'warn':'bad';
+          let acts=[];
+          if(m.runtimeIdx<60) acts.push(`<span class="act-tag push">Runtime</span> Runtime sotto 60%: stampo poco utilizzato o molto fermo, capire se è schedulazione o guasto.`);
+          if(hardStart) acts.push(`<span class="act-tag push">Avviamento</span> ${tot} fermate su ${m.stopsPerRun.length} run: lo stampo fa fatica a partire, richiedere check al fornitore.`);
+          else if(tot>=3) acts.push(`<span class="act-tag check">Fermate</span> Fermate ricorrenti: monitorare il prossimo avviamento.`);
+          if(spmPct<75) acts.push(`<span class="act-tag push">SPM</span> ${m.spmActual} vs ${m.spmTarget} SPM (${spmGap} sotto target): perdita di cadenza, allineare col fornitore su cause.`);
+          else if(spmPct<90) acts.push(`<span class="act-tag check">SPM</span> Leggermente sotto target (${m.spmActual}/${m.spmTarget}).`);
+          if(acts.length===0) acts.push(`<span class="act-tag ok">OK</span> In linea, nessuna azione.`);
+
+          body += `<tr>
+            <td><span class="mold-id">${esc(m.id)}</span><span class="mold-code">${esc(m.part)}</span></td>
+            <td class="num"><span class="idx ${rc}">${m.runtimeIdx}%</span></td>
+            <td>${stopsList}<br><span class="mold-code">${tot} fermate · ${m.stopsPerRun.length} run</span></td>
+            <td class="num"><span class="idx ${spmCls}">${m.spmActual} / ${m.spmTarget}</span><br><span class="mold-code">${spmPct}% del target</span></td>
+            <td class="action">${acts.join('<br>')}</td>
+          </tr>`;
+        });
+        body += `</tbody></table></div>`;
+      }
+      suppliersHtml += `
+        <div class="supplier">
+          <div class="supplier-bar" onclick="this.parentNode.classList.toggle('collapsed')">
+            <h4>${esc(supplier.name)} <span class="flag">${supplier.flag} ${esc(supplier.country)}</span></h4>
+            <div class="supplier-kpis">
+              <span class="kpi-pill">Stampi attivi <b>${rows.length}</b></span>
+              <span class="kpi-pill">Runtime &lt;60% <b style="color:${lowRuntime?'var(--bad)':'var(--good)'}">${lowRuntime}</b></span>
+              <span class="chev">▾</span>
+            </div>
+          </div>
+          <div class="supplier-body">${body}</div>
+        </div>`;
+    });
+    block.innerHTML = `
+      <div class="sup-head">
+        <span class="sup-eyebrow">Tooling Supervisor</span>
+        <span class="sup-name">${esc(sup.supervisor)}</span>
+      </div>
+      <div class="sup-meta">${sup.suppliers.length} fornitori monitorati</div>
+      ${suppliersHtml}`;
+    host.appendChild(block);
+  });
+}
+
+/* ---------------- VISIBILITY + RENDER ---------------- */
+function applyTeamFilter(){
+  document.querySelectorAll('[data-team-section]').forEach(sec=>{
+    const t = sec.getAttribute('data-team-section');
+    sec.style.display = (state.team==='all'||state.team===t) ? '' : 'none';
+  });
+  const titles={all:'Report Tooling Supervisor · SE USA + SE Europe',
+                usa:'Report Tooling Supervisor · SE USA',
+                eu:'Report Tooling Supervisor · SE Europe'};
+  document.getElementById('rep-title').textContent = titles[state.team];
+}
+
+function renderAll(){
+  renderUSA();
+  renderEU();
+  applyTeamFilter();
+  document.getElementById('window-note').textContent =
+    state.window==='LW' ? 'Stampi che hanno prodotto nell\'ultima settimana' : 'Stampi che hanno prodotto nelle ultime 2 settimane';
+}
+
+/* ---------------- EVENTS ---------------- */
+document.getElementById('team-seg').addEventListener('click',e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  document.querySelectorAll('#team-seg button').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');
+  state.team=e.target.dataset.team; applyTeamFilter();
+});
+document.getElementById('window-seg').addEventListener('click',e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  document.querySelectorAll('#window-seg button').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');
+  state.window=e.target.dataset.window; renderAll();
+});
+
+/* ---------------- INIT ---------------- */
+document.getElementById('gen-date').textContent =
+  new Date().toLocaleDateString('it-IT',{day:'2-digit',month:'long',year:'numeric'});
+renderAll();
+</script>
+</body>
+</html>
